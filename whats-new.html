@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>What's changed &mdash; Tower Raiders Resurrected</title><meta name="description" content="For players who had Tower Raiders on their phone the first time around: everything that is new or improved in Tower Raiders Resurrected over the original games."><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Archivo:wght@400;500;600&family=Silkscreen&display=swap">
+<style>
+:root{
+  --void:#080B14;
+  --deep:#0E1322;
+  --panel:#141B2E;
+  --line:#26314A;
+  --line-hot:#3A4766;
+  --red:#FF2130;
+  --red-soft:#FF5A66;
+  --blue:#4C7BFF;
+  --blue-deep:#345BF8;
+  --violet:#A77BFF;
+  --green:#4FBE8B;
+  --ice:#EDF2FF;
+  --muted:#8C9AB8;
+  --dim:#5E6B88;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--void);
+  color:var(--ice);
+  font-family:Archivo,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.eyebrow{
+  font-family:Silkscreen,"Courier New",monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+}
+.shell{max-width:1060px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  padding:34px 0 64px;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(760px 300px at 18% 0%, rgba(76,123,255,.13), transparent 70%),
+    var(--void);
+}
+.back{
+  display:block;font-family:Silkscreen,monospace;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-decoration:none;margin-bottom:44px;
+}
+.back:hover{color:var(--ice)}
+h1{
+  font-family:Chakra Petch,sans-serif;font-weight:700;
+  font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.01em;
+  margin:10px 0 0;text-wrap:balance;
+  background:linear-gradient(177deg,#FFFFFF 18%,#BFD0FF 62%,#7D97E0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lede{max-width:62ch;color:var(--muted);font-size:17px}
+.lede b{color:var(--ice);font-weight:600}
+.accolade{
+  margin:22px 0 0;font-size:14px;color:var(--muted);max-width:52ch;
+  padding-left:14px;border-left:2px solid var(--line-hot);
+}
+.accolade .src{display:block;font-family:Silkscreen,monospace;font-size:9px;
+  letter-spacing:.14em;color:var(--dim);margin-top:4px}
+
+/* ---------- groups ---------- */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{
+  font-family:Chakra Petch,sans-serif;font-weight:700;
+  font-size:clamp(24px,3.4vw,34px);margin:10px 0 0;letter-spacing:-.01em;
+}
+.groups{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:22px;margin-top:38px;
+}
+.group{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:3px solid var(--line-hot);
+  padding:24px 26px 22px;
+  display:flex;flex-direction:column;
+}
+.group.restored{border-left-color:var(--red)}
+.group.newto{border-left-color:var(--violet)}
+.group.qol{border-left-color:var(--blue)}
+.group.feel{border-left-color:var(--green)}
+.group h3{
+  font-family:Chakra Petch,sans-serif;font-weight:700;font-size:19px;
+  margin:0 0 4px;color:var(--ice);letter-spacing:-.01em;
+}
+.group .count{
+  font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.14em;
+  color:var(--dim);display:block;margin-bottom:18px;
+}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{
+  padding:0 0 14px 20px;position:relative;font-size:15px;line-height:1.5;
+}
+.group li:last-child{padding-bottom:0}
+.group li::before{
+  content:"";position:absolute;left:0;top:9px;
+  width:7px;height:7px;background:var(--line-hot);
+  transform:rotate(45deg);
+}
+.group.restored li::before{background:var(--red-soft)}
+.group.newto li::before{background:var(--violet)}
+.group.qol li::before{background:var(--blue)}
+.group.feel li::before{background:var(--green)}
+.group .n{display:block;color:var(--dim);font-size:13.5px;font-style:italic;margin-top:2px}
+
+/* ---------- closing ---------- */
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:Chakra Petch,sans-serif;font-weight:700;font-size:15px;letter-spacing:.03em;
+  padding:14px 24px;border-radius:3px;text-decoration:none;border:1px solid transparent;
+}
+.btn.primary{background:var(--blue-deep);color:#fff;border-color:#5C84FF}
+.btn.primary:hover{background:#2A4BE0}
+.btn.ghost{background:transparent;color:var(--ice);border-color:var(--line-hot)}
+.btn.ghost:hover{border-color:var(--blue)}
+.cta-aside{
+  font-family:Chakra Petch,sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;
+  color:var(--dim);white-space:nowrap;
+}
+.cta-aside b{color:#9FB3DE;font-weight:600}
+
+/* ---------- footer ---------- */
+footer{padding:58px 0 80px;background:var(--deep)}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px}
+.foot h4{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.16em;color:var(--dim);margin:0 0 12px;text-transform:uppercase;font-weight:400}
+.foot p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.foot a{border-bottom:1px solid rgba(76,123,255,.42);text-decoration:none}
+.foot a:hover{color:var(--ice);border-bottom-color:var(--ice)}
+.credit{
+  margin-top:40px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--dim);max-width:70ch;
+}
+.credit b{color:var(--muted);font-weight:500}
+</style>
+
+<header>
+  <div class="shell">
+    <a class="back" href="/">&larr; Tower Raiders Resurrected</a>
+    <span class="eyebrow">For returning players</span>
+    <h1>What&rsquo;s changed</h1>
+    <p class="lede">This list is primarily for players who had <b>Tower Raiders</b> and <b>Tower Raiders 2</b> on their phone the first time around. Everything below is new or improved over the originals, without sacrificing how the game plays or the feel of one of &ldquo;The 20 Best Selling Android Games Of All Time.&rdquo;</p>
+    <p class="accolade">Tower Raiders Gold was ranked <b>#20</b> in Business Insider&rsquo;s &ldquo;The 20 Best Selling Android Games Of All Time.&rdquo;<span class="src">Business Insider &middot; November 2010</span></p>
+  </div>
+</header>
+
+<section>
+  <div class="shell">
+    <span class="eyebrow">Twenty-one changes</span>
+    <h2>Same game. Everything around it rebuilt.</h2>
+    <p class="lede">Nothing here changes how a Mission plays. The maps, the waves, the towers and the Raiders are the ones you remember.</p>
+
+    <div class="groups">
+
+      <div class="group restored">
+        <h3>What&rsquo;s been restored</h3>
+        <span class="count">2 items</span>
+        <ul>
+          <li>Both Tower Raiders Gold and Tower Raiders 2 Gold included</li>
+          <li>Both lost DLC campaigns, Airpocalypse and Raidpalooza, included
+            <span class="n">sold separately, lost and unplayable when the servers went dark</span></li>
+        </ul>
+      </div>
+
+      <div class="group newto">
+        <h3>New to the series</h3>
+        <span class="count">6 items</span>
+        <ul>
+          <li>Combined Trophy set that will challenge players
+            <span class="n">track your career across both games</span></li>
+          <li>The &lsquo;Know Your Enemy&rsquo; screen provides all the Grue details worth knowing</li>
+          <li>Expanded storyline, communication and Grue history
+            <span class="n">you&rsquo;re part of the game, not just playing it</span></li>
+          <li>Up to 5 players can play their own games
+            <span class="n">with optional 4-digit pin protection</span></li>
+          <li>Soft RESET added
+            <span class="n">reset the game but keep career stats and earned trophies</span></li>
+          <li>Tracked Mission time and total gameplay time added
+            <span class="n">how fast can you complete a mission?</span></li>
+        </ul>
+      </div>
+
+      <div class="group qol">
+        <h3>Quality of life</h3>
+        <span class="count">8 items</span>
+        <ul>
+          <li>Improved ON-SCREEN game controls
+            <span class="n">no longer buried in a popup menu</span></li>
+          <li>Players can zoom out to see the entire map
+            <span class="n">NO MORE scroll playing</span></li>
+          <li>An additional Game Speed (6x) added</li>
+          <li>Unlimited Mission resumes
+            <span class="n">starting a new mission doesn&rsquo;t affect previously started Missions</span></li>
+          <li>Mission selection mini-map images now show a &ldquo;snapshot&rdquo; of a Mission in progress</li>
+          <li>Upgrade Towers to max in a single upgrade
+            <span class="n">from green to Ghost in a single click</span></li>
+          <li>Replace Tower button added
+            <span class="n">you no longer have to Recycle a tower first to replace it</span></li>
+          <li>Improved and more in-depth tutorials</li>
+        </ul>
+      </div>
+
+      <div class="group feel">
+        <h3>Presentation and combat feel</h3>
+        <span class="count">5 items</span>
+        <ul>
+          <li>Improved graphics, improved Tower and Crystal animations</li>
+          <li>Flames Tower now has a Ghost upgrade</li>
+          <li>An on-screen Target Tracking Icon now shows when a Raider is &ldquo;targeted&rdquo;</li>
+          <li>Improved Tower targeting logic
+            <span class="n">i.e. Lasers target shielded Raiders first</span></li>
+          <li>On-screen incoming aircraft radar
+            <span class="n">know exactly when they are coming</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <span class="eyebrow">See for yourself</span>
+    <h2>Don&rsquo;t take our word for it</h2>
+    <p class="lede">The demo runs in your browser. Seven missions, no download, no account. If you played it in 2011, it should feel like coming home.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="/demo/">Play the free demo</a>
+      <a class="btn ghost" href="/">Back to the main page</a>
+      <span class="cta-aside">Coming to Steam &mdash; <b>Early 2027</b></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <div class="foot">
+      <div>
+        <h4>Play</h4>
+        <p><a href="/demo/">Play the free demo now</a> &mdash; in your browser, because you should not have to take our word for it.</p>
+        <p>Full game on Steam, early 2027.</p>
+      </div>
+      <div>
+        <h4>Press</h4>
+        <p>Logos, screenshots, video and a fact sheet.</p>
+        <p><a href="/press">Open the press kit</a> &mdash; or email support@popsapixel.com</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>support@popsapixel.com</p>
+      </div>
+    </div>
+
+    <p class="credit">
+      Based on the <b>Tower Raiders</b> series by <b>Gianormous Games LLC</b>. Tower Raiders &copy; Gianormous Games LLC. Used under license.<br>
+      Tower Raiders Resurrected and this site &copy; 2026 Popsapixel Studios LLC, Monroe, Michigan.
+    </p>
+  </div>
+</footer>
+
+</body></html>
