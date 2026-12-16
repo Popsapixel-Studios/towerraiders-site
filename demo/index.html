@@ -10,122 +10,15 @@
 <meta property="og:image" content="https://towerraidersresurrected.com/demo/cover.jpg">
 <meta property="og:url" content="https://towerraidersresurrected.com/demo/">
 <meta property="og:type" content="website">
-<style>
-  html,body{margin:0;height:100%;background:#05080c;color:#e8f4f8;
-    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
-  #front{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:28px;padding:24px;box-sizing:border-box;
-    background:radial-gradient(ellipse at center,#0d1a24 0%,#05080c 70%)}
-  #art{width:min(92vw,1100px,calc((100vh - 260px)*1.775));aspect-ratio:1640/924;
-    background:url(cover.jpg) center/cover;border-radius:14px;
-    box-shadow:0 0 0 2px #46ffeb55,0 20px 60px #000c}
-  #play{font:bold clamp(22px,2.6vw,34px) "Trebuchet MS",sans-serif;letter-spacing:.04em;
-    color:#04110f;background:linear-gradient(#6dfff0,#26c9b8);border:0;border-radius:12px;
-    padding:18px 54px;cursor:pointer;box-shadow:0 6px 24px #26c9b866}
-  #play:hover{filter:brightness(1.1)} #play:disabled{cursor:default;filter:none;opacity:.9}
-  #bar{width:min(80vw,520px);height:10px;border-radius:6px;background:#ffffff1a;
-    overflow:hidden;display:none} #bar i{display:block;height:100%;width:0;
-    background:linear-gradient(90deg,#26c9b8,#6dfff0);transition:width .2s}
-  #note{font-size:15px;opacity:.75;text-align:center;line-height:1.5;max-width:640px}
-  #warn{display:none;color:#ffcf6b}
-  #stage{position:fixed;inset:0;background:#000;display:none}
-  #stage iframe{width:100%;height:100%;border:0;display:block}
-  #fs{position:fixed;top:0;left:50%;transform:translate(-50%,-100%);z-index:5;
-    font:14px "Trebuchet MS",sans-serif;color:#e8f4f8;background:#0b1620e6;
-    border:1px solid #46ffeb66;border-top:0;border-radius:0 0 10px 10px;padding:6px 16px;
-    cursor:pointer;transition:transform .25s}
-  #edge{position:fixed;top:0;left:30%;right:30%;height:5px;z-index:4;display:none}
-  #fs.show{transform:translate(-50%,0)}
-</style>
+<style>html,body{margin:0;background:#080B14;color:#EDF2FF;font-family:system-ui,sans-serif}
+p{padding:40px;text-align:center}a{color:#8FB0FF}</style>
 </head>
 <body>
-<div id="front">
-  <div id="art" role="img" aria-label="Tower Raiders Resurrected"></div>
-  <button id="play" type="button">PLAY THE FREE DEMO</button>
-  <div id="bar"><i></i></div>
-  <div id="note">Seven missions, right in your browser. Nothing to install.<br>
-    Best on a computer with a mouse. Your progress is saved in this browser.
-    <div id="warn">This game is made for a mouse and a bigger screen, so it may be hard to play on a phone.</div>
-  </div>
-</div>
-<div id="stage"></div>
-<div id="edge"></div>
-<button id="fs" type="button">Full screen</button>
-<script>
-/* The press page's launcher for the free demo.
-   game.html is the free demo with every developer and testing tool left out.
-   This page only downloads it with a progress bar, opens it full screen, and gets out of
-   the way. Nothing here reaches into the game. */
-(function(){
-  const GAME='game.html';
-  /* game.html's size ON DISK. The server sends it compressed, so Content-Length is the
-     smaller compressed size while the reader below counts the bytes AFTER decompression --
-     which is how the old bar read 138 percent. Update this number whenever game.html
-     changes; if it is ever stale, the clamp below still holds the bar at 99 until the
-     last byte has arrived. */
-  const GAME_BYTES=33955698;
-  const front=document.getElementById('front'), play=document.getElementById('play'),
-        bar=document.getElementById('bar'), fill=bar.firstElementChild,
-        stage=document.getElementById('stage'), edge=document.getElementById('edge'), fsBtn=document.getElementById('fs');
-  const touchOnly=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
-  if(touchOnly)document.getElementById('warn').style.display='block';
-
-  const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-  function goFull(){
-    const el=document.documentElement, f=el.requestFullscreen||el.webkitRequestFullscreen;
-    if(f&&!isFull()){ try{ const p=f.call(el); if(p&&p.catch)p.catch(()=>{}); }catch(e){} }
-  }
-
-  async function fetchWithProgress(){
-    const r=await fetch(GAME,{cache:'no-cache'});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const enc=(r.headers.get('Content-Encoding')||'').toLowerCase(),
-          len=+r.headers.get('Content-Length')||0;
-    const total=GAME_BYTES||((!enc||enc==='identity')?len:0);
-    if(!r.body||!r.body.getReader){ fill.style.width='100%'; return await r.blob(); }
-    const rd=r.body.getReader(), parts=[]; let got=0;
-    for(;;){ const {done,value}=await rd.read(); if(done)break;
-      parts.push(value); got+=value.length;
-      const mb=(got/1048576).toFixed(0);
-      if(total){ const pct=Math.min(99,Math.floor(got/total*100));   // 100 only when done
-                 fill.style.width=pct+'%'; play.textContent='LOADING '+pct+'%'; }
-      else play.textContent='LOADING '+mb+' MB'; }
-    fill.style.width='100%'; play.textContent='LOADING 100%';
-    return new Blob(parts,{type:'text/html'});
-  }
-
-  function launch(blob){
-    const f=document.createElement('iframe');
-    f.title='Tower Raiders Resurrected - Free Demo';
-    f.allow='fullscreen; autoplay';
-    f.src=URL.createObjectURL(blob);
-    stage.appendChild(f); stage.style.display='block'; edge.style.display='block';
-    f.addEventListener('load',()=>{ front.style.display='none'; f.focus(); });
-    document.title='Tower Raiders Resurrected - Free Demo';
-  }
-
-  play.addEventListener('click',async()=>{
-    goFull();                                   // needs the click, so it goes first
-    play.disabled=true; play.textContent='LOADING...'; bar.style.display='block';
-    try{ launch(await fetchWithProgress()); }
-    catch(e){ play.disabled=false; play.textContent='TRY AGAIN';
-      bar.style.display='none';
-      document.getElementById('note').firstChild.textContent='The demo could not be loaded. Check your connection and try again. '; }
-  });
-
-  /* Out of full screen (Esc), a small tab at the top edge puts it back. It slides away
-     after a few seconds so it never sits on the game, and comes back when the pointer
-     touches the middle of the top edge. */
-  let hideT=0;
-  function peek(){ if(stage.style.display!=='block'||isFull())return;
-    fsBtn.classList.add('show'); clearTimeout(hideT);
-    hideT=setTimeout(()=>fsBtn.classList.remove('show'),3000); }
-  fsBtn.addEventListener('click',()=>{ goFull(); fsBtn.classList.remove('show');
-    const f=stage.querySelector('iframe'); if(f)f.focus(); });
-  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{
-    if(isFull())fsBtn.classList.remove('show'); else peek(); }));
-  edge.addEventListener('mouseenter',peek);   // the iframe swallows mouse moves; this strip does not
-})();
-</script>
+<!-- The demo is launched from the main page now, one click from the slider. This page only
+     forwards there, so links already shared to /demo/ still land on the Play button, and its
+     og: tags still give a shared link its preview card. game.html and cover.jpg stay here,
+     and the main page loads them from this folder. -->
+<p>The free demo has moved to the main page. <a href="/#playdemo">Play it here</a>.</p>
+<script>location.replace('/#playdemo');</script>
 </body>
 </html>
