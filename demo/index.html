@@ -58,6 +58,12 @@
    the way. Nothing here reaches into the game. */
 (function(){
   const GAME='game.html';
+  /* game.html's size ON DISK. The server sends it compressed, so Content-Length is the
+     smaller compressed size while the reader below counts the bytes AFTER decompression --
+     which is how the old bar read 138 percent. Update this number whenever game.html
+     changes; if it is ever stale, the clamp below still holds the bar at 99 until the
+     last byte has arrived. */
+  const GAME_BYTES=33955698;
   const front=document.getElementById('front'), play=document.getElementById('play'),
         bar=document.getElementById('bar'), fill=bar.firstElementChild,
         stage=document.getElementById('stage'), edge=document.getElementById('edge'), fsBtn=document.getElementById('fs');
@@ -73,15 +79,18 @@
   async function fetchWithProgress(){
     const r=await fetch(GAME,{cache:'no-cache'});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const total=+r.headers.get('Content-Length')||0;
+    const enc=(r.headers.get('Content-Encoding')||'').toLowerCase(),
+          len=+r.headers.get('Content-Length')||0;
+    const total=GAME_BYTES||((!enc||enc==='identity')?len:0);
     if(!r.body||!r.body.getReader){ fill.style.width='100%'; return await r.blob(); }
     const rd=r.body.getReader(), parts=[]; let got=0;
     for(;;){ const {done,value}=await rd.read(); if(done)break;
       parts.push(value); got+=value.length;
       const mb=(got/1048576).toFixed(0);
-      if(total){ fill.style.width=Math.min(100,got/total*100).toFixed(1)+'%';
-                 play.textContent='LOADING '+Math.round(got/total*100)+'%'; }
+      if(total){ const pct=Math.min(99,Math.floor(got/total*100));   // 100 only when done
+                 fill.style.width=pct+'%'; play.textContent='LOADING '+pct+'%'; }
       else play.textContent='LOADING '+mb+' MB'; }
+    fill.style.width='100%'; play.textContent='LOADING 100%';
     return new Blob(parts,{type:'text/html'});
   }
 
