@@ -112,6 +112,34 @@ h2{
 .group.feel li::before{background:var(--green)}
 .group .n{display:block;color:var(--dim);font-size:13.5px;font-style:italic;margin-top:2px}
 
+/* ---------- then and now ---------- */
+.pairwrap{margin-top:34px}
+.pairhd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+.pairhd h3{font-family:Chakra Petch,sans-serif;font-weight:700;font-size:20px;margin:0;color:var(--ice)}
+.pairhd .tag{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.14em;color:var(--dim)}
+.sbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.sbs figure{margin:0;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.sbs img{display:block;width:100%;height:auto;aspect-ratio:1360/765;object-fit:cover}
+.sbs figcaption{padding:9px 12px;font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.14em;color:var(--dim)}
+.pairnote{margin:10px 0 0;font-size:13px;color:var(--dim);max-width:62ch}
+
+.cmp{position:relative;width:100%;aspect-ratio:1640/988;overflow:hidden;
+  border:1px solid var(--line-hot);background:var(--deep);--pos:50%;touch-action:pan-y}
+.cmp .lay{position:absolute;inset:0}
+.cmp .lay.after{clip-path:inset(0 0 0 var(--pos))}
+.cmp img{width:100%;height:100%;object-fit:cover;display:block}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--ice) 12%,var(--ice) 88%,transparent)}
+.cmp .knob{position:absolute;top:50%;left:var(--pos);width:42px;height:42px;margin:-21px 0 0 -21px;
+  border-radius:50%;background:var(--ice);border:2px solid var(--blue-deep);display:grid;place-items:center;
+  pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.55);
+  font-family:Silkscreen,monospace;font-size:12px;color:var(--blue-deep)}
+.cmp .stamp{position:absolute;top:12px;font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.14em;
+  padding:5px 9px;background:rgba(8,11,20,.74);border:1px solid var(--line-hot);pointer-events:none}
+.cmp .stamp.l{left:12px;color:#C7D6B8}
+.cmp .stamp.r{right:12px;color:#BFD0FF}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
 /* ---------- closing ---------- */
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 .btn{
@@ -229,6 +257,49 @@ footer{padding:58px 0 80px;background:var(--deep)}
 
 <section>
   <div class="shell">
+    <span class="eyebrow">Then and now</span>
+    <h2>Two maps, thirteen years apart</h2>
+    <p class="lede">Same missions, same layouts, same waves. Everything underneath them was rebuilt.</p>
+
+    <div class="pairwrap">
+      <div class="pairhd">
+        <h3>Field of Screams</h3>
+        <span class="tag">Tower Raiders 2</span>
+      </div>
+      <div class="sbs">
+        <figure>
+          <img src="compare/fos-2011.jpg" width="1360" height="765" alt="Field of Screams on the 2011 Android build: a flat green field with a faint infield">
+          <figcaption>2011</figcaption>
+        </figure>
+        <figure>
+          <img src="compare/fos-rebuilt.jpg" width="1360" height="765" alt="Field of Screams rebuilt: a full stadium with bleachers, a parking lot and a crowd">
+          <figcaption>Rebuilt</figcaption>
+        </figure>
+      </div>
+      <p class="pairnote">These two are not the same camera, and that is the point. The original could only ever show you the infield. The stands, the parking lot and the crowd were never on screen, because there was no way to pull the camera back.</p>
+    </div>
+
+    <div class="pairwrap">
+      <div class="pairhd">
+        <h3>Reflection Garden</h3>
+        <span class="tag">Tower Raiders 2 &middot; Mission 19</span>
+      </div>
+      <div class="cmp" id="cmp2">
+        <div class="lay"><img src="compare/rg-2011.jpg" width="1640" height="988" alt="Reflection Garden on the 2011 Android build"></div>
+        <div class="lay after"><img src="compare/rg-rebuilt.jpg" width="1640" height="988" alt="Reflection Garden rebuilt, with crystalline water and textured pads"></div>
+        <span class="stamp l">ORIGINAL</span>
+        <span class="stamp r">RESURRECTED</span>
+        <div class="bar"></div>
+        <div class="knob">&#8596;</div>
+        <input type="range" id="rng2" min="0" max="100" value="50" step="0.1" aria-label="Compare the original Reflection Garden with the rebuilt version">
+      </div>
+      <p class="pairnote">Same camera this time, so drag the handle. The pads and the ponds have not moved a pixel. The water has.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
     <span class="eyebrow">See for yourself</span>
     <h2>Don&rsquo;t take our word for it</h2>
     <p class="lede">The demo runs in your browser. Seven missions, no download, no account. If you played it in 2011, it should feel like coming home.</p>
@@ -266,4 +337,13 @@ footer{padding:58px 0 80px;background:var(--deep)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var c=document.getElementById('cmp2'), r=document.getElementById('rng2');
+  if(!c||!r) return;
+  function set(v){ c.style.setProperty('--pos', v+'%'); }
+  r.addEventListener('input', function(){ set(r.value); });
+  set(r.value);
+})();
+</script>
 </body></html>
