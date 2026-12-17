@@ -19,7 +19,7 @@
      bytes AFTER decompression -- which is how an earlier bar read 138 percent.
      Update this number whenever game.html changes; if it is ever stale, the
      clamp below still holds the bar at 99 until the last byte has arrived. */
-  var GAME_BYTES = 33955698;
+  var GAME_BYTES = 36615871;
 
   var CSS = [
     '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
@@ -96,6 +96,14 @@
        front beats a bad first two minutes. */
     if (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches)
       sub.innerHTML = SUB_TOUCH;
+
+    /* Arrived from the free-mission email: ?unlock=CODE. The GAME checks the code
+       against the one it made in this browser (it reads this page's address once it
+       is running); here the button only says why the visitor is here. */
+    if (/[?&]unlock=/.test(location.search)) {
+      label.textContent = 'UNLOCK YOUR FREE MISSION';
+      sub.textContent = 'press to play \u2014 Mission 04 unlocks';
+    }
 
     btn.addEventListener('click', start);
     document.addEventListener('click', function (e) {
