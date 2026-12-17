@@ -243,17 +243,6 @@ footer{padding:58px 0 80px;background:var(--deep)}
 /* ---------- the demo, launched from this page ---------- */
 button.btn{cursor:pointer}
 button.btn:disabled{cursor:default;opacity:.9}
-#pbar{flex-basis:100%;max-width:420px;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;display:none}
-#pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue-deep),#8FB0FF);transition:width .2s}
-#pwarn{display:none;color:#ffcf6b}
-#stage{position:fixed;inset:0;background:#000;display:none;z-index:50}
-#stage iframe{width:100%;height:100%;border:0;display:block}
-#fs{position:fixed;top:0;left:50%;transform:translate(-50%,-100%);z-index:52;
-  font:14px Chakra Petch,sans-serif;color:var(--ice);background:rgba(14,19,34,.92);
-  border:1px solid var(--line-hot);border-top:0;border-radius:0 0 8px 8px;padding:6px 16px;
-  cursor:pointer;transition:transform .25s;display:none}
-#fs.show{transform:translate(-50%,0)}
-#edge{position:fixed;top:0;left:30%;right:30%;height:5px;z-index:51;display:none}
 </style>
 
 <header>
@@ -292,13 +281,7 @@ button.btn:disabled{cursor:default;opacity:.9}
         <img src="demo/cover.jpg" width="1640" height="924" alt="Tower Raiders Resurrected, coming early 2027: a montage of ten maps around a crystal explosion">
       </figure>
 
-      <div class="cta-row" id="playdemo">
-        <button class="btn primary" id="play" type="button">Play the free demo</button>
-        <span class="cta-aside">Coming to Steam &mdash; <b>Early 2027</b></span>
-        <div id="pbar"><i></i></div>
-      </div>
-      <p class="cta-note" id="pnote">Runs in your browser. Seven missions, no download, no account. Best on a computer with a mouse; your progress is saved in this browser. The Steam wishlist link goes live when the store page opens.
-        <span id="pwarn">This game is made for a mouse and a bigger screen, so it may be hard to play on a phone.</span></p>
+      <p class="cta-note" style="margin-top:26px">Runs in your browser &mdash; hit <b>Play the demo</b> in the corner. Seven missions, no download, no account. Best on a computer with a mouse; your progress is saved in this browser.<br>Coming to Steam &mdash; <b>Early 2027</b>. The wishlist link goes live when the store page opens.</p>
     </div>
   </div>
 </header>
@@ -413,83 +396,6 @@ button.btn:disabled{cursor:default;opacity:.9}
 })();
 </script>
 
-<div id="stage"></div>
-<div id="edge"></div>
-<button id="fs" type="button">Full screen</button>
-<script>
-/* The free demo, launched from this page with one click. demo/game.html is the free demo
-   with every developer and testing tool left out; this downloads it with a progress bar,
-   opens it full screen over the page, and gets out of the way. Nothing here reaches into
-   the game. (/demo/ forwards here, so old links still land on this button.) */
-(function(){
-  var GAME='demo/game.html';
-  /* demo/game.html's size ON DISK. The server sends it compressed, so Content-Length is
-     the smaller compressed size while the reader below counts bytes AFTER decompression --
-     which is how the old bar read 138 percent. Update this number whenever game.html
-     changes; if it is ever stale, the clamp below still holds the bar at 99 until the last
-     byte has arrived. */
-  var GAME_BYTES=33955698;
-  var play=document.getElementById('play'), bar=document.getElementById('pbar'), fill=bar.firstElementChild,
-      note=document.getElementById('pnote'), stage=document.getElementById('stage'),
-      edge=document.getElementById('edge'), fsBtn=document.getElementById('fs');
-  if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches)
-    document.getElementById('pwarn').style.display='inline';
-
-  function isFull(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
-  function goFull(){
-    var el=document.documentElement, f=el.requestFullscreen||el.webkitRequestFullscreen;
-    if(f&&!isFull()){ try{ var p=f.call(el); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
-  }
-  function show(pct){ fill.style.width=pct+'%'; play.textContent='Loading '+pct+'%'; }
-
-  async function fetchWithProgress(){
-    var r=await fetch(GAME,{cache:'no-cache'});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    var enc=(r.headers.get('Content-Encoding')||'').toLowerCase(),
-        len=+r.headers.get('Content-Length')||0,
-        total=GAME_BYTES||((!enc||enc==='identity')?len:0);
-    if(!r.body||!r.body.getReader){ show(100); return await r.blob(); }
-    var rd=r.body.getReader(), parts=[], got=0;
-    for(;;){ var c=await rd.read(); if(c.done)break;
-      parts.push(c.value); got+=c.value.length;
-      if(total)show(Math.min(99,Math.floor(got/total*100)));      // 100 only when done
-      else play.textContent='Loading '+(got/1048576).toFixed(0)+' MB'; }
-    show(100);
-    return new Blob(parts,{type:'text/html'});
-  }
-
-  function launch(blob){
-    var f=document.createElement('iframe');
-    f.title='Tower Raiders Resurrected - Free Demo';
-    f.allow='fullscreen; autoplay';
-    f.src=URL.createObjectURL(blob);
-    stage.appendChild(f); stage.style.display='block'; edge.style.display='block'; fsBtn.style.display='block';
-    document.documentElement.style.overflow='hidden';
-    f.addEventListener('load',function(){ f.focus(); });
-    document.title='Tower Raiders Resurrected - Free Demo';
-  }
-
-  play.addEventListener('click',async function(){
-    goFull();                                   // needs the click, so it goes first
-    play.disabled=true; play.textContent='Loading...'; bar.style.display='block';
-    try{ launch(await fetchWithProgress()); }
-    catch(e){ play.disabled=false; play.textContent='Try again'; bar.style.display='none';
-      note.firstChild.textContent='The demo could not be loaded. Check your connection and try again. '; }
-  });
-
-  /* Out of full screen (Esc), a small tab at the top edge puts it back. It slides away
-     after a few seconds so it never sits on the game, and comes back when the pointer
-     touches the middle of the top edge. */
-  var hideT=0;
-  function peek(){ if(stage.style.display!=='block'||isFull())return;
-    fsBtn.classList.add('show'); clearTimeout(hideT);
-    hideT=setTimeout(function(){ fsBtn.classList.remove('show'); },3000); }
-  fsBtn.addEventListener('click',function(){ goFull(); fsBtn.classList.remove('show');
-    var f=stage.querySelector('iframe'); if(f)f.focus(); });
-  ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev,function(){
-    if(isFull())fsBtn.classList.remove('show'); else peek(); }); });
-  edge.addEventListener('mouseenter',peek);   // the iframe swallows mouse moves; this strip does not
-})();
-</script>
+<script src="/launch.js" defer></script>
 
 </body></html>

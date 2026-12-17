@@ -157,31 +157,6 @@ h2{
 }
 .cta-aside b{color:#9FB3DE;font-weight:600}
 
-/* ---------- floating demo button ---------- */
-.floatcta{
-  position:fixed;right:22px;bottom:22px;z-index:60;
-  margin-bottom:env(safe-area-inset-bottom,0px);
-  transition:opacity .28s ease, transform .28s ease;
-}
-.floatcta a{
-  display:flex;align-items:center;gap:10px;
-  font-family:Chakra Petch,sans-serif;font-weight:700;font-size:15px;letter-spacing:.03em;
-  padding:14px 20px;border-radius:3px;text-decoration:none;
-  background:var(--blue-deep);color:#fff;border:1px solid #6E92FF;
-  box-shadow:0 10px 30px rgba(0,0,0,.55);
-}
-.floatcta a:hover{background:#2A4BE0}
-.floatcta .sub{
-  display:block;font-family:Archivo,sans-serif;font-weight:400;
-  font-size:11px;letter-spacing:0;color:#C6D6FF;margin-top:2px;
-}
-.floatcta .arrow{font-size:17px;line-height:1}
-.floatcta.is-off{opacity:0;transform:translateY(14px);pointer-events:none}
-@media (max-width:620px){
-  .floatcta{right:14px;left:14px;bottom:14px}
-  .floatcta a{justify-content:center}
-}
-
 /* ---------- footer ---------- */
 footer{padding:58px 0 80px;background:var(--deep)}
 .foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px}
@@ -327,9 +302,8 @@ footer{padding:58px 0 80px;background:var(--deep)}
   <div class="shell">
     <span class="eyebrow">See for yourself</span>
     <h2>Don&rsquo;t take our word for it</h2>
-    <p class="lede">The demo runs in your browser. Seven missions, no download, no account. If you played it in 2011, it should feel like coming home.</p>
-    <div class="cta-row" id="playcta">
-      <a class="btn primary" href="/#playdemo">Play the free demo</a>
+    <p class="lede">The demo runs in your browser. Seven missions, no download, no account. If you played it in 2011, it should feel like coming home. Hit <b>Play the demo</b> in the corner.</p>
+    <div class="cta-row">
       <a class="btn ghost" href="/">Back to the main page</a>
       <span class="cta-aside">Coming to Steam &mdash; <b>Early 2027</b></span>
     </div>
@@ -371,19 +345,5 @@ footer{padding:58px 0 80px;background:var(--deep)}
   set(r.value);
 })();
 </script>
-<div class="floatcta" id="floatcta">
-  <a href="/#playdemo">
-    <span class="arrow">&#9658;</span>
-    <span>PLAY THE DEMO<span class="sub">free, in your browser</span></span>
-  </a>
-</div>
-<script>
-(function(){
-  var f=document.getElementById('floatcta'), t=document.getElementById('playcta');
-  if(!f||!t||!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function(e){
-    f.classList.toggle('is-off', e[0].isIntersecting);
-  },{threshold:0.25}).observe(t);
-})();
-</script>
+<script src="/launch.js" defer></script>
 </body></html>
