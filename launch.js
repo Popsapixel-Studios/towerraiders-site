@@ -19,7 +19,7 @@
      bytes AFTER decompression -- which is how an earlier bar read 138 percent.
      Update this number whenever game.html changes; if it is ever stale, the
      clamp below still holds the bar at 99 until the last byte has arrived. */
-  var GAME_BYTES = 36624530;
+  var GAME_BYTES = 33955698;
 
   var CSS = [
     '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
@@ -47,12 +47,27 @@
     '  border:1px solid #3A4766;border-top:0;border-radius:0 0 8px 8px;padding:6px 16px;',
     '  cursor:pointer;transition:transform .25s;display:none}',
     '#trr-fs.trr-show{transform:translate(-50%,0)}',
-    '#trr-edge{position:fixed;top:0;left:30%;right:30%;height:5px;z-index:71;display:none}'
+    '#trr-edge{position:fixed;top:0;left:30%;right:30%;height:5px;z-index:71;display:none}',
+    '.trr-note{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);z-index:65;',
+    '  max-width:min(560px,calc(100vw - 28px));box-sizing:border-box;',
+    '  font:400 14px/1.45 Archivo,sans-serif;color:#EDF2FF;',
+    '  background:#13203F;border:1px solid #6E92FF;border-radius:4px;padding:13px 18px;',
+    '  box-shadow:0 12px 34px rgba(0,0,0,.6);transition:transform .35s ease,opacity .35s ease;opacity:0}',
+    '.trr-note b{font-family:"Chakra Petch",sans-serif;letter-spacing:.02em}',
+    '.trr-note.trr-in{transform:translate(-50%,0);opacity:1}'
   ].join('');
 
   var LABEL = 'PLAY THE DEMO';
   var SUB = 'free, in your browser';
   var SUB_TOUCH = 'free &mdash; best on a computer';
+
+  /* Shared with the game. The channel carries three messages:
+       {type:'ping'}            - is a demo running in this browser?
+       {type:'here'}            - the game's reply
+       {type:'unlock', code}    - a confirmed subscriber just landed
+     BroadcastChannel never echoes to its own sender, so the page asking
+     never answers itself. */
+  var CHANNEL = 'trr';
 
   var wrap, btn, label, sub, fill, stage, edge, fsBtn, started = false;
 
@@ -96,23 +111,6 @@
        front beats a bad first two minutes. */
     if (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches)
       sub.innerHTML = SUB_TOUCH;
-
-    /* Arrived from the free-mission email: ?unlock=CODE. The GAME checks the code
-       against the one it made in this browser (it reads this page's address once it
-       is running); here the button only says why the visitor is here. */
-    /* A code is the demo's own nine letters and digits. Anything else -- Kit leaving
-       {{ subscriber.unlock_code }} unfilled, say -- is taken off the address before the
-       game can read it, because the game would call it a code from another browser. */
-    var uq = new URLSearchParams(location.search), uc = String(uq.get('unlock') || '').trim();
-    if (uq.has('unlock') && !/^[A-Za-z0-9]{6,12}$/.test(uc)) {
-      uq.delete('unlock');
-      var us = uq.toString();
-      try { history.replaceState(null, '', location.pathname + (us ? '?' + us : '') + location.hash); } catch (e) {}
-    }
-    if (/[?&]unlock=/.test(location.search)) {
-      label.textContent = 'UNLOCK YOUR FREE MISSION';
-      sub.textContent = 'press to play \u2014 Mission 04 unlocks';
-    }
 
     btn.addEventListener('click', start);
     document.addEventListener('click', function (e) {
@@ -203,8 +201,44 @@
     hideT = setTimeout(function () { fsBtn.classList.remove('trr-show'); }, 3000);
   }
 
+  /* A confirmed subscriber comes back from Kit at /?confirmed=1. This URL carries
+     NO unlock: Kit cannot merge the code into a redirect, so anything this link
+     could grant would be granted to anyone who shared it. The code from the email
+     stays the only key. All this does is wake a demo that is already running into
+     its code-entry state and tell the player where to type. A browser cannot raise
+     another tab to the front, so when a game is already open the honest move is to
+     say so. */
+  function returnFromConfirm() {
+    if (!/[?&]confirmed=1\b/.test(location.search)) return;
+
+    var bc = null, alive = false;
+    try { bc = new BroadcastChannel(CHANNEL); } catch (e) {}
+    if (bc) {
+      bc.onmessage = function (e) { if (e.data && e.data.type === 'here') alive = true; };
+      bc.postMessage({ type: 'confirmed' });
+      bc.postMessage({ type: 'ping' });
+    }
+    setTimeout(function () { notice(alive); }, 450);
+
+    /* Keep the address bar clean so a reload does not replay this. */
+    if (history.replaceState)
+      history.replaceState(null, '', location.pathname + location.hash);
+  }
+
+  function notice(gameIsOpen) {
+    var n = el('div', null, 'trr-note');
+    n.innerHTML = gameIsOpen
+      ? '<b>Confirmed, Commander.</b> Your demo is still open in another tab &mdash; ' +
+        'switch back to it and enter the code from the email.'
+      : '<b>Confirmed, Commander.</b> Start the demo below, then enter the code from the email.';
+    document.body.appendChild(n);
+    requestAnimationFrame(function () { n.classList.add('trr-in'); });
+    setTimeout(function () { n.classList.remove('trr-in'); }, 12000);
+  }
+
   function wire() {
     build();
+    returnFromConfirm();
     fsBtn.addEventListener('click', function () {
       goFull();
       fsBtn.classList.remove('trr-show');
