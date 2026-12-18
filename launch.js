@@ -19,7 +19,7 @@
      bytes AFTER decompression -- which is how an earlier bar read 138 percent.
      Update this number whenever game.html changes; if it is ever stale, the
      clamp below still holds the bar at 99 until the last byte has arrived. */
-  var GAME_BYTES = 33955698;
+  var GAME_BYTES = 36624583;
 
   var CSS = [
     '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
