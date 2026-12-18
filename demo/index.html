@@ -19,6 +19,12 @@ p{padding:40px;text-align:center}a{color:#8FB0FF}</style>
      og: tags still give a shared link its preview card. game.html and cover.jpg stay here,
      and the main page loads them from this folder. -->
 <p>The free demo has moved to the main page. <a href="/#playdemo">Play it here</a>.</p>
-<script>location.replace('/#playdemo');</script>
+<script>
+/* An unlock link sent here keeps its code: /demo/?unlock=CODE forwards as /?unlock=CODE. */
+(function () {
+  var c = String(new URLSearchParams(location.search).get('unlock') || '').trim();
+  location.replace(/^[A-Za-z0-9]{6,12}$/.test(c) ? '/?unlock=' + c.toUpperCase() : '/#playdemo');
+})();
+</script>
 </body>
 </html>

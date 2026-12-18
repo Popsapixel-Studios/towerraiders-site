@@ -100,6 +100,15 @@
     /* Arrived from the free-mission email: ?unlock=CODE. The GAME checks the code
        against the one it made in this browser (it reads this page's address once it
        is running); here the button only says why the visitor is here. */
+    /* A code is the demo's own nine letters and digits. Anything else -- Kit leaving
+       {{ subscriber.unlock_code }} unfilled, say -- is taken off the address before the
+       game can read it, because the game would call it a code from another browser. */
+    var uq = new URLSearchParams(location.search), uc = String(uq.get('unlock') || '').trim();
+    if (uq.has('unlock') && !/^[A-Za-z0-9]{6,12}$/.test(uc)) {
+      uq.delete('unlock');
+      var us = uq.toString();
+      try { history.replaceState(null, '', location.pathname + (us ? '?' + us : '') + location.hash); } catch (e) {}
+    }
     if (/[?&]unlock=/.test(location.search)) {
       label.textContent = 'UNLOCK YOUR FREE MISSION';
       sub.textContent = 'press to play \u2014 Mission 04 unlocks';

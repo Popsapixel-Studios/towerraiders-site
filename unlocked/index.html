@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tower Raiders Resurrected - Free Mission</title>
+<style>html,body{margin:0;background:#080B14;color:#EDF2FF;font-family:system-ui,sans-serif}
+p{padding:40px;text-align:center}a{color:#8FB0FF}</style>
+</head>
+<body>
+<!-- Where a link from the launch-list emails may land. It forwards to the main page as
+     /?unlock=CODE, which is the one shape the demo reads, taking the code from ?unlock=,
+     #unlock= or a bare #CODE. A code is the demo's own nine letters and digits; anything
+     else (Kit leaving {{ subscriber.unlock_code }} unfilled, say) is dropped rather than
+     passed on, because the game would read it as a code from another browser. -->
+<p>Taking you to the demo&hellip; <a href="/">Continue</a>.</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('unlock'),
+      h = location.hash.replace(/^#/, ''),
+      c = q || new URLSearchParams(h).get('unlock') || h;
+  c = String(c || '').trim();
+  location.replace(/^[A-Za-z0-9]{6,12}$/.test(c) ? '/?unlock=' + c.toUpperCase() : '/');
+})();
+</script>
+</body>
+</html>
