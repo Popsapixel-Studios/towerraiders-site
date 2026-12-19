@@ -239,17 +239,15 @@ footer{padding:58px 0 80px;background:var(--deep)}
 }
 .montage{margin:26px 0 0;border:1px solid var(--line-hot);border-radius:3px;overflow:hidden;background:var(--deep)}
 .montage img{display:block;width:100%;height:auto}
-.montage button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
-.montage button::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s}
-.montage button:hover::after{background:rgba(0,0,0,.18)}
-.montage button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#tlb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
-  background:rgba(4,7,14,.94);padding:min(4vw,40px)}
-#tlb.on{display:flex}
-#tlb video{width:100%;max-width:1280px;max-height:86vh;background:#000;border:1px solid var(--line-hot);border-radius:3px}
-#tlbx{position:absolute;top:14px;right:16px;font:14px Chakra Petch,sans-serif;color:var(--ice);
-  background:rgba(14,19,34,.9);border:1px solid var(--line-hot);border-radius:3px;padding:7px 14px;cursor:pointer}
-#tlbx:hover{border-color:var(--blue)}
+.montage{position:relative}
+.montage video{display:block;width:100%;height:auto;aspect-ratio:1640/924;background:#000}
+/* Covers the poster so the whole image is the play button, as the artwork promises.
+   It steps aside once the trailer is running so the real controls are reachable. */
+.montage .play{position:absolute;inset:0;width:100%;padding:0;border:0;cursor:pointer;
+  background:rgba(0,0,0,0);transition:background .2s}
+.montage .play:hover{background:rgba(0,0,0,.18)}
+.montage .play:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.montage.playing .play{display:none}
 
 /* ---------- the demo, launched from this page ---------- */
 button.btn{cursor:pointer}
@@ -288,10 +286,12 @@ button.btn:disabled{cursor:default;opacity:.9}
         <p>Original captured from a native port of the 2011 Android build.</p>
       </div>
 
-      <figure class="montage">
-        <button type="button" id="tplay" aria-label="Watch the Tower Raiders Resurrected trailer">
-          <img src="trailer-cover.jpg" width="1640" height="924" alt="Watch the trailer &mdash; a montage of ten maps around a crystal explosion, coming early 2027">
-        </button>
+      <figure class="montage" id="trailer">
+        <video id="tv" controls playsinline preload="none" poster="trailer-cover.jpg"
+               aria-label="Tower Raiders Resurrected trailer">
+          <source src="trailer.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="play" id="tplay" aria-label="Watch the Tower Raiders Resurrected trailer"></button>
       </figure>
 
       <p class="cta-note" style="margin-top:26px">Runs in your browser &mdash; hit <b>Play the demo</b> in the corner. Seven missions, no download, no account. Best on a computer with a mouse; your progress is saved in this browser.<br>Coming to Steam &mdash; <b>Early 2027</b>. The wishlist link goes live when the store page opens.</p>
@@ -409,29 +409,22 @@ button.btn:disabled{cursor:default;opacity:.9}
 })();
 </script>
 
-<div id="tlb" role="dialog" aria-modal="true" aria-label="Tower Raiders Resurrected trailer">
-  <button type="button" id="tlbx">Close</button>
-  <video id="tlbv" controls playsinline preload="none" poster="trailer-cover.jpg">
-    <source src="trailer.mp4" type="video/mp4">
-  </video>
-</div>
 <script>
-/* The trailer. Nothing downloads until the montage is clicked (preload="none"),
-   so the page costs the same as it did before. */
+/* The trailer plays where it sits. preload="none" means not a byte of the 33 MB
+   moves until someone clicks, so the page weighs what it did before. When it
+   finishes it returns to the poster, ready to be played again. */
 (function(){
-  var open=document.getElementById("tplay"), box=document.getElementById("tlb"),
-      vid=document.getElementById("tlbv"), shut=document.getElementById("tlbx"), last=null;
-  if(!open||!box||!vid) return;
-  function show(){ last=document.activeElement; box.classList.add("on");
-    document.documentElement.style.overflow="hidden";
-    var p=vid.play(); if(p&&p.catch)p.catch(function(){}); shut.focus(); }
-  function hide(){ box.classList.remove("on"); vid.pause(); vid.currentTime=0;
-    document.documentElement.style.overflow=""; if(last)last.focus(); }
-  open.addEventListener("click",show);
-  shut.addEventListener("click",hide);
-  box.addEventListener("click",function(e){ if(e.target===box) hide(); });
-  document.addEventListener("keydown",function(e){
-    if(e.key==="Escape"&&box.classList.contains("on")) hide(); });
+  var fig=document.getElementById("trailer"), vid=document.getElementById("tv"),
+      hit=document.getElementById("tplay");
+  if(!fig||!vid||!hit) return;
+  hit.addEventListener("click",function(){
+    fig.classList.add("playing");
+    var p=vid.play(); if(p&&p.catch)p.catch(function(){ fig.classList.remove("playing"); });
+  });
+  vid.addEventListener("ended",function(){
+    vid.currentTime=0; vid.load();          /* brings the poster back */
+    fig.classList.remove("playing");
+  });
 })();
 </script>
 <script src="/launch.js" defer></script>
