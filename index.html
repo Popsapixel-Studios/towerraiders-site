@@ -27,6 +27,9 @@
 h1.mark{background:none;margin:0 0 4px}
 h1.mark img{display:block;width:min(100%,620px);height:auto}
 @media (max-width:620px){h1.mark img{width:100%}}
+
+.shots-hd{font-family:Chakra Petch,sans-serif;font-weight:700;font-size:21px;
+  color:var(--ice);margin:54px 0 6px;letter-spacing:-.01em}
 </style></head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Archivo:wght@400;500;600&family=Silkscreen&display=swap">
 <style>
@@ -316,7 +319,7 @@ button.btn:disabled{cursor:default;opacity:.9}
       </div>
 
       <figure class="montage" id="trailer">
-        <video id="tv" controls playsinline preload="none" poster="trailer-cover.jpg"
+        <video id="tv" playsinline preload="none" poster="trailer-cover.jpg"
                aria-label="Tower Raiders Resurrected trailer">
           <source src="trailer.mp4" type="video/mp4">
         </video>
@@ -371,8 +374,22 @@ button.btn:disabled{cursor:default;opacity:.9}
 
 <section id="demo">
   <div class="shell">
-    <span class="eyebrow">Screenshots</span>
-    <h2>The teaser</h2>
+    <span class="eyebrow">Every mission</span>
+    <h2>All 63 of them, one second each</h2>
+    <p class="lede">Sixty-three missions is a number until you watch them go by. Every map in both games 
+      and all three bonus campaigns, in the order you play them.</p>
+
+    <figure class="montage" id="missions">
+      <video id="mv" playsinline preload="none" poster="missions-cover.jpg"
+             aria-label="Every mission in Tower Raiders Resurrected">
+        <source src="every-mission.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="play" id="mplay" aria-label="Watch every mission in Tower Raiders Resurrected"></button>
+    </figure>
+    <p class="cta-note" style="margin:14px 0 0">The last ten are Airpocalypse and Raidpalooza &mdash; the Bonus Pack 
+      campaigns that have been unreachable for over a decade.</p>
+
+    <h3 class="shots-hd">A closer look</h3>
     <p class="lede">Six screens to give you a small glimpse of the things to come.</p>
     <div class="grid">
       <figure class="card">
@@ -447,16 +464,21 @@ button.btn:disabled{cursor:default;opacity:.9}
    moves until someone clicks, so the page weighs what it did before. When it
    finishes it returns to the poster, ready to be played again. */
 (function(){
-  var fig=document.getElementById("trailer"), vid=document.getElementById("tv"),
-      hit=document.getElementById("tplay");
-  if(!fig||!vid||!hit) return;
-  hit.addEventListener("click",function(){
-    fig.classList.add("playing");
-    var p=vid.play(); if(p&&p.catch)p.catch(function(){ fig.classList.remove("playing"); });
-  });
-  vid.addEventListener("ended",function(){
-    vid.currentTime=0; vid.load();          /* brings the poster back */
-    fig.classList.remove("playing");
+  /* Both players behave the same: nothing downloads until the poster is clicked,
+     and each returns to its poster when it finishes. */
+  [["trailer","tv","tplay"],["missions","mv","mplay"]].forEach(function(ids){
+    var fig=document.getElementById(ids[0]), vid=document.getElementById(ids[1]),
+        hit=document.getElementById(ids[2]);
+    if(!fig||!vid||!hit) return;
+    hit.addEventListener("click",function(){
+      fig.classList.add("playing");
+      vid.controls=true;                 /* kept off until now so the poster stays clean */
+      var p=vid.play(); if(p&&p.catch)p.catch(function(){ fig.classList.remove("playing"); vid.controls=false; });
+    });
+    vid.addEventListener("ended",function(){
+      vid.controls=false; vid.currentTime=0; vid.load();
+      fig.classList.remove("playing");
+    });
   });
 })();
 </script>
