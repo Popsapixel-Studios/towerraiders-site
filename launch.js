@@ -19,7 +19,7 @@
      bytes AFTER decompression -- which is how an earlier bar read 138 percent.
      Update this number whenever game.html changes; if it is ever stale, the
      clamp below still holds the bar at 99 until the last byte has arrived. */
-  var GAME_BYTES = 36948476;
+  var GAME_BYTES = 33955698;
 
   var CSS = [
     '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
@@ -31,6 +31,18 @@
     '  background:#345BF8;color:#fff;border:1px solid #6E92FF;',
     '  box-shadow:0 10px 30px rgba(0,0,0,.55)}',
     '.trr-float button:hover{background:#2A4BE0}',
+    /* A slow ring that grows out of the button and fades. It sits behind the',
+       button, so only the part that escapes the edge is ever seen. */
+    '.trr-float button{z-index:1}',
+    '.trr-float::before{content:"";position:absolute;inset:0;border-radius:3px;',
+    '  border:2px solid #6E92FF;opacity:0;pointer-events:none;',
+    '  animation:trr-pulse 2.8s cubic-bezier(.2,.6,.3,1) infinite}',
+    '@keyframes trr-pulse{',
+    '  0%{transform:scale(1);opacity:.5}',
+    '  65%{transform:scale(1.17);opacity:0}',
+    '  100%{transform:scale(1.17);opacity:0}}',
+    '.trr-float.trr-gone::before{animation:none}',
+    '@media (prefers-reduced-motion:reduce){.trr-float::before{animation:none}}',
     '.trr-float button:disabled{cursor:default}',
     '.trr-float .trr-sub{display:block;font:400 11px/1.3 Archivo,sans-serif;',
     '  letter-spacing:0;color:#C6D6FF;margin-top:2px}',
