@@ -1,4 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tower Raiders Resurrected</title><meta name="description" content="A licensed rebuild of the Tower Raiders tower defense series. Both games, all three bonus campaigns, 63 missions and 44 trophies. Coming to Steam in early 2027."><meta property="og:type" content="website"><meta property="og:site_name" content="Tower Raiders Resurrected"><meta property="og:title" content="Tower Raiders Resurrected"><meta property="og:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo in your browser."><meta property="og:url" content="https://towerraidersresurrected.com/"><meta property="og:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tower Raiders Resurrected"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tower Raiders Resurrected"><meta name="twitter:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo in your browser."><meta name="twitter:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#080B14;color:#EDF2FF}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tower Raiders Resurrected</title><meta name="description" content="A licensed rebuild of the Tower Raiders tower defense series. Both games, all three bonus campaigns, 63 missions and 44 trophies. Coming to Steam in early 2027."><meta property="og:type" content="website"><meta property="og:site_name" content="Tower Raiders Resurrected"><meta property="og:title" content="Tower Raiders Resurrected"><meta property="og:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo in your browser."><meta property="og:url" content="https://towerraidersresurrected.com/"><meta property="og:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tower Raiders Resurrected"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tower Raiders Resurrected"><meta name="twitter:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo in your browser."><meta name="twitter:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>
+@font-face{font-family:"Tower Raiders";src:url("TowerRaiders-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#080B14;color:#EDF2FF}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ---------- the other two worlds, behind the sections ----------
    The plates carry the page colour (#080B14) baked in around the planet, so
    the surround is identical to the page at any opacity and there is no box.
@@ -20,13 +22,13 @@
   .world::before{opacity:.26;right:-30%;width:95%;padding-bottom:95%}
   .world::after{background:linear-gradient(180deg,rgba(8,11,20,.55),rgba(8,11,20,.55))}
 }
-}
 
 /* The hero title is the game's own logotype, with RESURRECTED in the site red,
    so the site introduces the game in the same mark as the trailer and Steam. */
-h1.mark{background:none;margin:0 0 4px}
-h1.mark img{display:block;width:min(100%,620px);height:auto}
-@media (max-width:620px){h1.mark img{width:100%}}
+h1.mark{background:none;margin:0 0 4px;width:min(100%,620px);font-family:"Tower Raiders",Chakra Petch,sans-serif;font-weight:400;line-height:1;font-size:min(98px,13.8vw)}
+h1.mark span{display:block;white-space:nowrap}
+h1.mark .l1{color:#D2E9FF}
+h1.mark .l2{color:#F63947;font-size:.42em;letter-spacing:.95em;margin-top:.12em}
 
 .shots-hd{font-family:Chakra Petch,sans-serif;font-weight:700;font-size:21px;
   color:var(--ice);margin:54px 0 6px;letter-spacing:-.01em}
@@ -293,7 +295,7 @@ button.btn:disabled{cursor:default;opacity:.9}
       <span class="by"><span class="eyebrow">A game by</span><b>POPSAPIXEL STUDIOS</b></span>
     </div>
 
-    <h1 class="mark"><img src="worlds/logotype.png" width="1092" height="207" alt="Tower Raiders Resurrected"></h1>
+    <h1 class="mark"><span class="l1">Tower Raiders</span><span class="l2">Resurrected</span></h1>
 
     <p class="hook">In 2010, Tower Raiders hit the App Stores. In 2011, Tower Raiders 2 quickly became one of the best tower defense games on the market. A few short years later, the series was abandoned. As hardware and OS updates moved on, the games became unplayable and the Grue Raiders won. With the pads sitting empty, the Raiders have held the Crystal piles for over a decade! <b>In 2027, we are taking them back.</b></p>
 
