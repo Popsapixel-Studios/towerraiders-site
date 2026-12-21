@@ -42,8 +42,11 @@
     '.trr-float.trr-gone::before{animation:none}',
     '@media (prefers-reduced-motion:reduce){.trr-float::before{animation:none;opacity:.35}}',
     '.trr-float button:disabled{cursor:default}',
-    '.trr-float .trr-sub{display:block;font:400 11px/1.3 Archivo,sans-serif;',
-    '  letter-spacing:0;color:#C6D6FF;margin-top:2px}',
+    '.trr-float .trr-sub,.trr-float .trr-top{display:block;text-align:center;',
+    '  font:italic 600 12px/1.35 Archivo,sans-serif;letter-spacing:0;color:#DCE6FF}',
+    '.trr-float .trr-top{margin-bottom:1px}',
+    '.trr-float .trr-sub{margin-top:1px}',
+    '.trr-float .trr-label{display:block;text-align:center}',
     '.trr-float .trr-arrow{font-size:17px;line-height:1}',
     /* The pill has no straight edge to hang a progress bar on, so the fill
        sweeps across the whole button instead, behind the label. */
@@ -70,9 +73,10 @@
     '.trr-note.trr-in{transform:translate(-50%,0);opacity:1}'
   ].join('');
 
-  var LABEL = 'PLAY THE DEMO';
-  var SUB = 'free, in your browser';
-  var SUB_TOUCH = 'free &mdash; best on a computer';
+  var TOP = 'no account, no installer';
+  var LABEL = 'PLAY THE FREE DEMO';
+  var SUB = 'in your browser now';
+  var SUB_TOUCH = 'best on a computer';
 
   /* Shared with the game. The channel carries three messages:
        {type:'ping'}            - is a demo running in this browser?
@@ -82,7 +86,7 @@
      never answers itself. */
   var CHANNEL = 'trr';
 
-  var wrap, btn, label, sub, fill, stage, edge, fsBtn, started = false;
+  var wrap, btn, label, sub, top, fill, stage, edge, fsBtn, started = false;
 
   function el(tag, id, cls) {
     var n = document.createElement(tag);
@@ -101,13 +105,15 @@
     btn.type = 'button';
     btn.innerHTML =
       '<span class="trr-arrow">&#9658;</span>' +
-      '<span><span class="trr-label">' + LABEL + '</span>' +
+      '<span><span class="trr-top">' + TOP + '</span>' +
+      '<span class="trr-label">' + LABEL + '</span>' +
       '<span class="trr-sub">' + SUB + '</span></span>' +
       '<i class="trr-fill"></i>';
     wrap.appendChild(btn);
     document.body.appendChild(wrap);
 
     label = btn.querySelector('.trr-label');
+    top = btn.querySelector('.trr-top');
     sub = btn.querySelector('.trr-sub');
     fill = btn.querySelector('.trr-fill');
 
@@ -147,7 +153,7 @@
 
   function show(pct) {
     fill.style.width = pct + '%';
-    sub.textContent = 'loading ' + pct + '%';
+    sub.textContent = pct + '%';
   }
 
   async function fetchWithProgress() {
@@ -164,7 +170,7 @@
       parts.push(c.value);
       got += c.value.length;
       if (total) show(Math.min(99, Math.floor(got / total * 100)));   // 100 only when done
-      else sub.textContent = 'loading ' + (got / 1048576).toFixed(0) + ' MB';
+      else sub.textContent = (got / 1048576).toFixed(0) + ' MB';
     }
     show(100);
     return new Blob(parts, { type: 'text/html' });
@@ -190,6 +196,7 @@
     started = true;
     goFull();                              // needs the click, so it goes first
     btn.disabled = true;
+    top.style.visibility = 'hidden';     /* the pitch is done; it is loading now */
     label.textContent = 'LOADING';
     sub.textContent = 'starting';
     try {
@@ -197,6 +204,7 @@
     } catch (e) {
       started = false;
       btn.disabled = false;
+      top.style.visibility = '';
       label.textContent = 'TRY AGAIN';
       sub.textContent = 'the demo could not be loaded';
       fill.style.width = '0';
