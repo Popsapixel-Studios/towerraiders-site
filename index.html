@@ -219,16 +219,22 @@ h2{
 /* difficulty ladder */
 .ladder{display:flex;flex-direction:column;gap:2px;margin-top:30px}
 .rung{
-  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;
+  display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:18px;
   padding:16px 18px;background:var(--panel);border-left:3px solid var(--line-hot);
 }
 .rung:nth-child(1){border-left-color:#4FBE8B}
 .rung:nth-child(2){border-left-color:var(--blue)}
 .rung:nth-child(3){border-left-color:#FFA23E}
 .rung:nth-child(4){border-left-color:var(--red)}
-.rung .nm{font-family:Silkscreen,monospace;font-size:13px;letter-spacing:.1em;color:var(--ice)}
+.rung .nm{font-family:"Tower Raiders",Silkscreen,monospace;font-size:16px;letter-spacing:.01em;
+  color:#0B0F1A;background:var(--ice);display:block;text-align:center;
+  padding:6px 12px 5px;border-radius:3px;line-height:1;white-space:nowrap}
 .rung .ds{font-size:14px;color:var(--muted)}
 .crys{letter-spacing:3px;color:var(--violet);font-size:13px;white-space:nowrap}
+@media (max-width:620px){
+  .rung{grid-template-columns:1fr auto;gap:10px 14px;padding:14px 16px}
+  .rung .nm{grid-column:1 / -1;justify-self:start;width:auto;display:inline-block}
+}
 
 /* shots */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px}
