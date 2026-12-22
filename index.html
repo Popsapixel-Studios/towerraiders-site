@@ -245,36 +245,46 @@ h2{
 .card .shot-btn:hover img{transform:scale(1.04);filter:brightness(1.09)}
 .card .shot-btn:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 
-/* screenshot zoom: hovering a card lifts the full frame off the page and
-   drops it back when the pointer leaves. The grid crops to 16:10; the lifted
-   copy carries the image's own shape, so nothing stays hidden. */
+/* screenshot zoom: clicking a card lifts the full frame off the page; the red X
+   puts it back. The grid crops to 16:10, the lifted copy carries the image's
+   own shape, so nothing stays hidden. */
 .zoom-layer{
   position:fixed;inset:0;z-index:95;pointer-events:none;
   background:rgba(4,6,12,0);transition:background .3s ease;
 }
 .zoom-layer[hidden]{display:none}
-.zoom-layer.on{background:rgba(4,6,12,.72)}
+.zoom-layer.on{background:rgba(4,6,12,.78);pointer-events:auto}
 .zoom-box{
-  position:absolute;overflow:hidden;border-radius:4px;
+  position:absolute;border-radius:4px;
   border:1px solid var(--line-hot);background:var(--void);
   box-shadow:0 30px 70px rgba(0,0,0,.6);
   transition:left .36s cubic-bezier(.22,.92,.28,1),top .36s cubic-bezier(.22,.92,.28,1),
-             width .36s cubic-bezier(.22,.92,.28,1),height .36s cubic-bezier(.22,.92,.28,1),
-             box-shadow .36s ease;
+             width .36s cubic-bezier(.22,.92,.28,1),height .36s cubic-bezier(.22,.92,.28,1);
   will-change:left,top,width,height;
 }
-.zoom-box img{display:block;width:100%;height:100%;object-fit:cover}
+.zoom-box img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.zoom-x{
+  position:absolute;top:-16px;right:-16px;width:44px;height:44px;
+  display:grid;place-items:center;padding:0;
+  background:var(--red);color:#fff;border:2px solid rgba(255,255,255,.22);border-radius:4px;
+  font:700 24px/1 Chakra Petch,sans-serif;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
+  opacity:0;transform:scale(.7);
+  transition:opacity .2s ease .2s,transform .2s ease .2s,background .15s ease;
+}
+.zoom-layer.on .zoom-x{opacity:1;transform:none}
+.zoom-x:hover{background:var(--red-soft)}
+.zoom-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .zoom-cap{
   position:absolute;left:0;right:0;text-align:center;
   font-size:14px;color:#C9D6F5;padding:0 24px;
-  opacity:0;transition:opacity .26s ease .1s;
+  opacity:0;transition:opacity .26s ease .14s;
   text-shadow:0 2px 12px rgba(4,6,12,.9);
 }
 .zoom-layer.on .zoom-cap{opacity:1}
-@media (hover:none){
-  .zoom-layer{pointer-events:auto}
+@media (max-width:620px){
+  .zoom-x{top:-12px;right:-12px;width:38px;height:38px;font-size:21px}
 }
-
 
 /* footer */
 footer{padding:58px 0 80px;background:var(--deep)}
@@ -497,7 +507,10 @@ button.btn:disabled{cursor:default;opacity:.9}
 </footer>
 
 <div class="zoom-layer" id="zoomLayer" hidden aria-hidden="true">
-  <div class="zoom-box" id="zoomBox"><img id="zoomImg" alt=""></div>
+  <div class="zoom-box" id="zoomBox">
+    <img id="zoomImg" alt="">
+    <button type="button" class="zoom-x" id="zoomX" aria-label="Close this screenshot">&times;</button>
+  </div>
   <span class="zoom-cap" id="zoomCap"></span>
 </div>
 
@@ -535,20 +548,19 @@ button.btn:disabled{cursor:default;opacity:.9}
 })();
 </script>
 <script>
-/* Hovering a screenshot lifts it: the cropped card grows into the whole frame,
-   centred on screen, and settles back into the grid when the pointer leaves.
-   The lifted copy ignores the mouse, so the pointer never leaves the card and
-   there is nothing to dismiss. Touch has no hover, so there a tap does it. */
+/* Clicking a screenshot lifts it: the cropped card grows into the whole frame,
+   centred on screen, and settles back into the grid when it is closed. The red
+   X closes it, and so do Esc and a click on the dimmed page behind. */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('#demo .card'));
   var layer=document.getElementById('zoomLayer'),
       box=document.getElementById('zoomBox'),
       img=document.getElementById('zoomImg'),
-      cap=document.getElementById('zoomCap');
+      cap=document.getElementById('zoomCap'),
+      xbtn=document.getElementById('zoomX');
   if(!cards.length||!layer) return;
 
-  var open=null, hideTimer=null;
-  var touch = window.matchMedia && window.matchMedia('(hover:none)').matches;
+  var open=null, opener=null, hideTimer=null;
 
   function place(r){
     box.style.left=r.left+'px'; box.style.top=r.top+'px';
@@ -560,7 +572,7 @@ button.btn:disabled{cursor:default;opacity:.9}
     var k=Math.min(maxW/nw, maxH/nh, 1), w=nw*k, h=nh*k;
     return {left:(window.innerWidth-w)/2, top:(window.innerHeight-h)/2, width:w, height:h};
   }
-  function lift(card){
+  function lift(card,from){
     var src=card.querySelector('img');
     if(!src) return;
     clearTimeout(hideTimer);
@@ -568,45 +580,40 @@ button.btn:disabled{cursor:default;opacity:.9}
     img.alt=src.alt;
     cap.textContent=card.querySelector('figcaption').textContent;
 
-    if(open!==card){
-      if(!open){                               /* start from where the card sits */
-        box.style.transition='none';
-        place(src.getBoundingClientRect());
-        layer.hidden=false;
-        box.getBoundingClientRect();           /* flush, so the next values animate */
-        box.style.transition='';
-      }
-      open=card;
+    if(!open){                                 /* start from where the card sits */
+      box.style.transition='none';
+      place(src.getBoundingClientRect());
+      layer.hidden=false;
+      box.getBoundingClientRect();             /* flush, so the next values animate */
+      box.style.transition='';
     }
+    open=card; opener=from||null;
+
     var t=grown(src);
     place(t);
-    cap.style.top=(t.top+t.height+16)+'px';
+    cap.style.top=(t.top+t.height+18)+'px';
     layer.classList.add('on');
+    setTimeout(function(){ if(open) xbtn.focus(); },380);
   }
   function drop(){
     if(!open) return;
     var src=open.querySelector('img');
     if(src) place(src.getBoundingClientRect());   /* re-read: the page may have scrolled */
     layer.classList.remove('on');
-    open=null;
+    var back=opener;
+    open=null; opener=null;
+    if(back&&back.focus) back.focus();
     clearTimeout(hideTimer);
     hideTimer=setTimeout(function(){ layer.hidden=true; img.removeAttribute('src'); },400);
   }
 
   cards.forEach(function(card){
     var btn=card.querySelector('.shot-btn')||card;
-    if(touch){
-      btn.addEventListener('click',function(e){ e.preventDefault(); if(open===card) drop(); else lift(card); });
-    }else{
-      btn.addEventListener('mouseenter',function(){ lift(card); });
-      btn.addEventListener('mouseleave',drop);
-      btn.addEventListener('focus',function(){ lift(card); });
-      btn.addEventListener('blur',drop);
-    }
+    btn.addEventListener('click',function(e){ e.preventDefault(); lift(card,btn); });
   });
-  if(touch) layer.addEventListener('click',drop);
+  xbtn.addEventListener('click',function(e){ e.stopPropagation(); drop(); });
+  layer.addEventListener('click',function(e){ if(e.target===layer) drop(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') drop(); });
-  window.addEventListener('scroll',function(){ if(open) drop(); },{passive:true});
   window.addEventListener('resize',drop);
 })();
 </script>
