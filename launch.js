@@ -3,9 +3,9 @@
  * Include it once, anywhere on the page:
  *     <script src="/launch.js" defer></script>
  *
- * It adds the floating PLAY THE DEMO button, downloads demo/game.html with a
- * progress read-out inside the button, and opens the game full screen over the
- * page. Nothing here reaches into the game. Any link on the page pointing at
+ * It adds the floating PLAY THE DEMO button, opens demo/game.html in a hidden
+ * frame with a progress read-out inside the button while its art arrives, and then
+ * shows the game full screen over the page. Nothing here reaches into the game. Any link on the page pointing at
  * #playdemo or /#playdemo, and anything carrying data-play-demo, launches it
  * in place instead of navigating.
  */
@@ -13,13 +13,6 @@
   'use strict';
 
   var GAME = '/demo/game.html';
-
-  /* demo/game.html's size ON DISK. The server sends it compressed, so
-     Content-Length is the smaller compressed size while the reader below counts
-     bytes AFTER decompression -- which is how an earlier bar read 138 percent.
-     Update this number whenever game.html changes; if it is ever stale, the
-     clamp below still holds the bar at 99 until the last byte has arrived. */
-  var GAME_BYTES = 37051959;
 
   var CSS = [
     '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
@@ -156,38 +149,48 @@
     sub.textContent = pct + '%';
   }
 
-  async function fetchWithProgress() {
-    var r = await fetch(GAME, { cache: 'no-cache' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    var enc = (r.headers.get('Content-Encoding') || '').toLowerCase(),
-        len = +r.headers.get('Content-Length') || 0,
-        total = GAME_BYTES || ((!enc || enc === 'identity') ? len : 0);
-    if (!r.body || !r.body.getReader) { show(100); return await r.blob(); }
-    var rd = r.body.getReader(), parts = [], got = 0;
-    for (;;) {
-      var c = await rd.read();
-      if (c.done) break;
-      parts.push(c.value);
-      got += c.value.length;
-      if (total) show(Math.min(99, Math.floor(got / total * 100)));   // 100 only when done
-      else sub.textContent = (got / 1048576).toFixed(0) + ' MB';
-    }
-    show(100);
-    return new Blob(parts, { type: 'text/html' });
+  /* The demo is a SPLIT build: game.html is about 2 MB and its art is some 700
+     files in demo/assets/, so the browser and the host cache each picture on its own
+     and an update re-sends only what changed. It is opened in place -- a page made
+     from a blob has no folder to find assets/... in -- and kept laid out but
+     invisible while the art arrives (display:none would boot the game in a 0x0
+     window, and the title planet is built from that size). The bar follows the
+     game's own count of images loaded, window.TRR_BOOT, which boot.js keeps; same
+     origin, so it can be read. It gives up after about a minute with no progress. */
+  function loadGame() {
+    return new Promise(function (resolve, reject) {
+      var f = document.createElement('iframe');
+      f.title = 'Tower Raiders Resurrected - Free Demo';
+      f.allow = 'fullscreen; autoplay';
+      f.src = GAME;
+      stage.appendChild(f);
+      stage.style.visibility = 'hidden';
+      stage.style.display = 'block';
+      var last = -1, still = 0;
+      var t = setInterval(function () {
+        var b = null;
+        try { b = f.contentWindow && f.contentWindow.TRR_BOOT; } catch (e) {}
+        if (b && b.got !== last) { last = b.got; still = 0; }
+        else if (++still > 400) {
+          clearInterval(t); f.remove();
+          stage.style.display = 'none'; stage.style.visibility = '';
+          reject(new Error(b ? 'stalled' : 'no game')); return;
+        }
+        if (!b) return;
+        show(Math.min(99, Math.floor(b.got / b.total * 100)));
+        if (b.got >= b.total) { clearInterval(t); show(100); resolve(f); }
+      }, 150);
+    });
   }
 
-  function launch(blob) {
-    var f = document.createElement('iframe');
-    f.title = 'Tower Raiders Resurrected - Free Demo';
-    f.allow = 'fullscreen; autoplay';
-    f.src = URL.createObjectURL(blob);
-    stage.appendChild(f);
+  function launch(f) {
+    stage.style.visibility = '';
     stage.style.display = 'block';
     edge.style.display = 'block';
     fsBtn.style.display = 'block';
     wrap.classList.add('trr-gone');
     document.documentElement.style.overflow = 'hidden';
-    f.addEventListener('load', function () { f.focus(); });
+    f.focus();
     document.title = 'Tower Raiders Resurrected - Free Demo';
   }
 
@@ -200,7 +203,7 @@
     label.textContent = 'LOADING';
     sub.textContent = 'starting';
     try {
-      launch(await fetchWithProgress());
+      launch(await loadGame());
     } catch (e) {
       started = false;
       btn.disabled = false;
