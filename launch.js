@@ -69,7 +69,7 @@
   var TOP = 'no account, no installer';
   var LABEL = 'PLAY THE FREE DEMO';
   var SUB = 'in your browser now';
-  var SUB_TOUCH = 'best on a computer';
+  var SUB_TOUCH = 'best played sideways';
 
   /* Shared with the game. The channel carries three messages:
        {type:'ping'}            - is a demo running in this browser?
@@ -119,8 +119,8 @@
     document.body.appendChild(edge);
     document.body.appendChild(fsBtn);
 
-    /* A phone can play it, but it is a mouse-and-keyboard game and saying so up
-       front beats a bad first two minutes. */
+    /* The demo plays on phones and tablets now, in landscape only -- the game shows
+       a turn-sideways card to a device held upright -- so the button says so. */
     if (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches)
       sub.innerHTML = SUB_TOUCH;
 
@@ -142,6 +142,17 @@
     if (f && !isFull()) {
       try { var p = f.call(d); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     }
+  }
+
+  /* Landscape only. A browser will hold the orientation only while the page is full
+     screen, and only some will (Android yes, iPhone never), so this asks each time the
+     page goes full screen and takes no for an answer; the game's own turn-sideways card
+     covers the rest. */
+  function lockLandscape() {
+    try {
+      var o = screen.orientation;
+      if (o && o.lock && isFull()) { var p = o.lock('landscape'); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) {}
   }
 
   function show(pct) {
@@ -271,7 +282,7 @@
     });
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
       document.addEventListener(ev, function () {
-        if (isFull()) fsBtn.classList.remove('trr-show'); else peek();
+        if (isFull()) { fsBtn.classList.remove('trr-show'); lockLandscape(); } else peek();
       });
     });
     edge.addEventListener('mouseenter', peek);  // the iframe swallows mouse moves; this strip does not
