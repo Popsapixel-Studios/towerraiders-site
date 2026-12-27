@@ -60,6 +60,21 @@
     '  .trr-float .trr-arrow{font-size:26px}',
     '  .trr-float .trr-sub,.trr-float .trr-top{font-size:21px}}',
     '@media (max-width:620px){.trr-float.trr-gone{transform:translateY(14px)}}',
+    /* Wide screens: the content column is capped at 1060px, so there is a gutter
+       either side. Past 1670px that gutter is wide enough to hold the button, so it
+       moves there -- vertically centred, over the background art, never covering the
+       page. Its width is whatever the gutter can spare (to a 480px cap) and the type
+       is set in cqw so it tracks the button's own width, not the viewport's. Below
+       1670px the gutter is too narrow to be legible, so it stays bottom-centred. */
+    '@media (min-width:1670px){',
+    '  .trr-float{left:auto;right:24px;top:50%;bottom:auto;',
+    '    transform:translateY(-50%);container-type:inline-size;',
+    '    width:min(480px,calc((100vw - 1060px)/2 - 48px))}',
+    '  .trr-float.trr-gone{transform:translate(14px,-50%)}',
+    '  .trr-float button{width:100%;justify-content:center;',
+    '    font-size:6.05cqw;padding:3.1cqw 4cqw;gap:3.3cqw}',
+    '  .trr-float .trr-arrow{font-size:6.7cqw}',
+    '  .trr-float .trr-sub,.trr-float .trr-top{font-size:5.4cqw}}',
     '@media (min-width:621px) and (max-height:500px){',
     '  .trr-float button{font-size:22px;padding:11px 34px;gap:12px}',
     '  .trr-float .trr-arrow{font-size:24px}',
