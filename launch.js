@@ -121,7 +121,7 @@
 
     /* The demo plays on phones and tablets now, in landscape only -- the game shows
        a turn-sideways card to a device held upright -- so the button says so. */
-    if (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches)
+    if (matchMedia('(pointer:coarse)').matches)
       sub.innerHTML = SUB_TOUCH;
 
     btn.addEventListener('click', start);
