@@ -173,7 +173,12 @@
       var f = document.createElement('iframe');
       f.title = 'Tower Raiders Resurrected - Free Demo';
       f.allow = 'fullscreen; autoplay';
-      f.src = GAME;
+      /* A FRESH COPY EVERY TIME. Cloudflare sits in front of this site and keeps the game
+         page for up to four hours, so after a publish players went on getting the old
+         game -- Jason's phone did, the morning after the mobile build. The query makes
+         each load ask past that copy. The page is 2.3 MB; the art in demo/assets/ is
+         unaffected and stays cached. */
+      f.src = GAME + '?t=' + Date.now();
       stage.appendChild(f);
       stage.style.visibility = 'hidden';
       stage.style.display = 'block';
