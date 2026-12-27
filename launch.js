@@ -15,7 +15,9 @@
   var GAME = '/demo/game.html';
 
   var CSS = [
-    '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
+    /* Centred, not tucked in a corner: bottom-right is where chat widgets and
+       cookie notices live and people have learned to ignore it. */
+    '.trr-float{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;',
     '  margin-bottom:env(safe-area-inset-bottom,0px);',
     '  transition:opacity .28s ease,transform .28s ease}',
     '.trr-float button{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;',
@@ -46,17 +48,18 @@
     '.trr-float button > span{position:relative;z-index:1}',
     '.trr-float .trr-fill{position:absolute;left:0;top:0;bottom:0;width:0;z-index:0;',
     '  background:rgba(255,255,255,.26);transition:width .2s}',
-    '.trr-float.trr-gone{opacity:0;transform:translateY(14px);pointer-events:none}',
+    '.trr-float.trr-gone{opacity:0;transform:translate(-50%,14px);pointer-events:none}',
     /* Three sizes. This button is the page's most important control, so it is big
        on a desktop. A portrait phone gives it the full width already, where side
        padding only squeezes the type, so that is cut back and the type grows instead.
        A phone held sideways is barely 390px tall, so there it steps back down rather
        than taking a third of the screen. */
-    '@media (max-width:620px){.trr-float{right:14px;left:14px;bottom:14px}',
+    '@media (max-width:620px){.trr-float{right:14px;left:14px;bottom:14px;transform:none}',
     '  .trr-float button{width:100%;justify-content:center;',
     '    font-size:24px;padding:12px 14px;gap:13px}',
     '  .trr-float .trr-arrow{font-size:26px}',
     '  .trr-float .trr-sub,.trr-float .trr-top{font-size:21px}}',
+    '@media (max-width:620px){.trr-float.trr-gone{transform:translateY(14px)}}',
     '@media (min-width:621px) and (max-height:500px){',
     '  .trr-float button{font-size:22px;padding:11px 34px;gap:12px}',
     '  .trr-float .trr-arrow{font-size:24px}',
