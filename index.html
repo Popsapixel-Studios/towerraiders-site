@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tower Raiders Resurrected</title><meta name="description" content="A licensed rebuild of the Tower Raiders tower defense series. Both games, all three bonus campaigns, 63 missions and 44 trophies. Coming to Steam in early 2027."><meta property="og:type" content="website"><meta property="og:site_name" content="Tower Raiders Resurrected"><meta property="og:title" content="Tower Raiders Resurrected"><meta property="og:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo in your browser."><meta property="og:url" content="https://towerraidersresurrected.com/"><meta property="og:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tower Raiders Resurrected"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tower Raiders Resurrected"><meta name="twitter:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo in your browser."><meta name="twitter:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tower Raiders Resurrected</title><meta name="description" content="A licensed rebuild of the Tower Raiders tower defense series. Both games, all three bonus campaigns, 63 missions and 44 trophies. Coming to Steam in early 2027."><meta property="og:type" content="website"><meta property="og:site_name" content="Tower Raiders Resurrected"><meta property="og:title" content="Tower Raiders Resurrected"><meta property="og:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo on your computer or your phone."><meta property="og:url" content="https://towerraidersresurrected.com/"><meta property="og:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tower Raiders Resurrected"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tower Raiders Resurrected"><meta name="twitter:description" content="Both Tower Raiders games rebuilt and playable again, with the two DLC campaigns that have been unreachable for over a decade. Play the free demo on your computer or your phone."><meta name="twitter:image" content="https://towerraidersresurrected.com/og/og-home.jpg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>
 @font-face{font-family:"Tower Raiders";src:url("TowerRaiders-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#080B14;color:#EDF2FF}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ---------- the other two worlds, behind the sections ----------
@@ -322,7 +322,7 @@ footer{padding:58px 0 80px;background:var(--deep)}
 .montage{margin:26px 0 0;border:1px solid var(--line-hot);border-radius:3px;overflow:hidden;background:var(--deep)}
 .montage img{display:block;width:100%;height:auto}
 .montage{position:relative}
-.montage video{display:block;width:100%;height:auto;aspect-ratio:1640/924;background:#000}
+.montage iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000}
 /* Covers the poster so the whole image is the play button, as the artwork promises.
    It steps aside once the trailer is running so the real controls are reachable. */
 .montage .play{position:absolute;inset:0;width:100%;padding:0;border:0;cursor:pointer;
@@ -368,11 +368,8 @@ button.btn:disabled{cursor:default;opacity:.9}
         <p>Drag the slider. Same map, same wave, shown side by side.</p>
       </div>
 
-      <figure class="montage" id="trailer">
-        <video id="tv" playsinline preload="none" poster="trailer-cover.jpg"
-               aria-label="Tower Raiders Resurrected trailer">
-          <source src="trailer.mp4" type="video/mp4">
-        </video>
+      <figure class="montage" id="trailer" data-yt="_1CF477PZsw">
+        <img src="trailer-cover.jpg" width="1640" height="924" alt="Tower Raiders Resurrected trailer">
         <button type="button" class="play" id="tplay" aria-label="Watch the Tower Raiders Resurrected trailer"></button>
       </figure>
 
@@ -430,11 +427,8 @@ button.btn:disabled{cursor:default;opacity:.9}
       every mission you remember but haven&rsquo;t been able to play in over a decade, and ten that disappeared before 
       most people ever got to enjoy them. That all changes in 2027!</p>
 
-    <figure class="montage" id="missions">
-      <video id="mv" playsinline preload="none" poster="missions-cover.jpg"
-             aria-label="Every mission in Tower Raiders Resurrected">
-        <source src="every-mission.mp4" type="video/mp4">
-      </video>
+    <figure class="montage" id="missions" data-yt="2KAaVFym0mY">
+      <img src="missions-cover.jpg" width="1640" height="924" alt="Every mission in Tower Raiders Resurrected">
       <button type="button" class="play" id="mplay" aria-label="Watch every mission in Tower Raiders Resurrected"></button>
     </figure>
     <p class="cta-note" style="margin:14px 0 0">The two DLC bonus campaigns, Airpocalypse and Raidpalooza, both unplayable for over a decade, are INCLUDED!</p>
@@ -488,7 +482,7 @@ button.btn:disabled{cursor:default;opacity:.9}
     <div class="foot">
       <div>
         <h4>Play</h4>
-        <p><a href="#playdemo">Play the free demo now</a> &mdash; in your browser, because you should not have to take our word for it.</p>
+        <p><a href="#playdemo">Play the free demo now</a> &mdash; in your browser, on your computer or your phone, because you should not have to take our word for it.</p>
         <p>Full game on Steam, early 2027.</p>
         <p><a href="/whats-new">What&rsquo;s changed since the originals</a></p>
       </div>
@@ -534,20 +528,23 @@ button.btn:disabled{cursor:default;opacity:.9}
    moves until someone clicks, so the page weighs what it did before. When it
    finishes it returns to the poster, ready to be played again. */
 (function(){
-  /* Both players behave the same: nothing downloads until the poster is clicked,
-     and each returns to its poster when it finishes. */
-  [["trailer","tv","tplay"],["missions","mv","mplay"]].forEach(function(ids){
-    var fig=document.getElementById(ids[0]), vid=document.getElementById(ids[1]),
-        hit=document.getElementById(ids[2]);
-    if(!fig||!vid||!hit) return;
+  /* Both videos live on YouTube, so this repo serves no megabytes of mp4 and the
+     page loads nothing from Google until someone actually presses play. The poster
+     and the play button are ours; the iframe only appears on click. */
+  [["trailer","tplay"],["missions","mplay"]].forEach(function(ids){
+    var fig=document.getElementById(ids[0]), hit=document.getElementById(ids[1]);
+    if(!fig||!hit) return;
     hit.addEventListener("click",function(){
-      fig.classList.add("playing");
-      vid.controls=true;                 /* kept off until now so the poster stays clean */
-      var p=vid.play(); if(p&&p.catch)p.catch(function(){ fig.classList.remove("playing"); vid.controls=false; });
-    });
-    vid.addEventListener("ended",function(){
-      vid.controls=false; vid.currentTime=0; vid.load();
-      fig.classList.remove("playing");
+      var id=fig.getAttribute("data-yt"); if(!id) return;
+      var f=document.createElement("iframe");
+      f.src="https://www.youtube-nocookie.com/embed/"+id+
+            "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      f.title=hit.getAttribute("aria-label")||"Video";
+      f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen=true;
+      var img=fig.querySelector("img"); if(img) img.remove();
+      fig.classList.add("playing");          /* hides the play button */
+      fig.appendChild(f);
     });
   });
 })();

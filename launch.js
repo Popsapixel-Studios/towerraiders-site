@@ -68,8 +68,7 @@
 
   var TOP = 'no account, no installer';
   var LABEL = 'PLAY THE FREE DEMO';
-  var SUB = 'in your browser now';
-  var SUB_TOUCH = 'best played sideways';
+  var SUB = 'on your computer or your phone';
 
   /* Shared with the game. The channel carries three messages:
        {type:'ping'}            - is a demo running in this browser?
@@ -118,11 +117,6 @@
     document.body.appendChild(stage);
     document.body.appendChild(edge);
     document.body.appendChild(fsBtn);
-
-    /* The demo plays on phones and tablets now, in landscape only -- the game shows
-       a turn-sideways card to a device held upright -- so the button says so. */
-    if (matchMedia('(pointer:coarse)').matches)
-      sub.innerHTML = SUB_TOUCH;
 
     btn.addEventListener('click', start);
     document.addEventListener('click', function (e) {
