@@ -18,9 +18,9 @@
     '.trr-float{position:fixed;right:22px;bottom:22px;z-index:60;',
     '  margin-bottom:env(safe-area-inset-bottom,0px);',
     '  transition:opacity .28s ease,transform .28s ease}',
-    '.trr-float button{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;',
-    '  font:700 15px/1.15 "Chakra Petch",sans-serif;letter-spacing:.03em;text-align:left;',
-    '  padding:15px 28px;border-radius:999px;cursor:pointer;',
+    '.trr-float button{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;',
+    '  font:700 29px/1.15 "Chakra Petch",sans-serif;letter-spacing:.03em;text-align:left;',
+    '  padding:15px 46px;border-radius:999px;cursor:pointer;',
     '  background:#345BF8;color:#fff;border:1px solid #6E92FF;',
     '  box-shadow:0 10px 30px rgba(0,0,0,.55)}',
     '.trr-float button:hover{background:#2A4BE0}',
@@ -36,19 +36,31 @@
     '@media (prefers-reduced-motion:reduce){.trr-float::before{animation:none;opacity:.35}}',
     '.trr-float button:disabled{cursor:default}',
     '.trr-float .trr-sub,.trr-float .trr-top{display:block;text-align:center;',
-    '  font:italic 600 12px/1.35 Archivo,sans-serif;letter-spacing:0;color:#DCE6FF}',
+    '  font:italic 600 26px/1.3 Archivo,sans-serif;letter-spacing:0;color:#F6F8FF}',
     '.trr-float .trr-top{margin-bottom:1px}',
     '.trr-float .trr-sub{margin-top:1px}',
     '.trr-float .trr-label{display:block;text-align:center}',
-    '.trr-float .trr-arrow{font-size:17px;line-height:1}',
+    '.trr-float .trr-arrow{font-size:32px;line-height:1}',
     /* The pill has no straight edge to hang a progress bar on, so the fill
        sweeps across the whole button instead, behind the label. */
     '.trr-float button > span{position:relative;z-index:1}',
     '.trr-float .trr-fill{position:absolute;left:0;top:0;bottom:0;width:0;z-index:0;',
     '  background:rgba(255,255,255,.26);transition:width .2s}',
     '.trr-float.trr-gone{opacity:0;transform:translateY(14px);pointer-events:none}',
+    /* Three sizes. This button is the page's most important control, so it is big
+       on a desktop. A portrait phone gives it the full width already, where side
+       padding only squeezes the type, so that is cut back and the type grows instead.
+       A phone held sideways is barely 390px tall, so there it steps back down rather
+       than taking a third of the screen. */
     '@media (max-width:620px){.trr-float{right:14px;left:14px;bottom:14px}',
-    '  .trr-float button{width:100%;justify-content:center}}',
+    '  .trr-float button{width:100%;justify-content:center;',
+    '    font-size:24px;padding:12px 14px;gap:13px}',
+    '  .trr-float .trr-arrow{font-size:26px}',
+    '  .trr-float .trr-sub,.trr-float .trr-top{font-size:21px}}',
+    '@media (min-width:621px) and (max-height:500px){',
+    '  .trr-float button{font-size:22px;padding:11px 34px;gap:12px}',
+    '  .trr-float .trr-arrow{font-size:24px}',
+    '  .trr-float .trr-sub,.trr-float .trr-top{font-size:20px}}',
     '#trr-stage{position:fixed;inset:0;background:#000;display:none;z-index:70}',
     '#trr-stage iframe{width:100%;height:100%;border:0;display:block}',
     '#trr-fs{position:fixed;top:0;left:50%;transform:translate(-50%,-100%);z-index:72;',
@@ -68,7 +80,7 @@
 
   var TOP = 'no account, no installer';
   var LABEL = 'PLAY THE FREE DEMO';
-  var SUB = 'on your computer or your phone';
+  var SUB = 'on your PC or your phone';
 
   /* Shared with the game. The channel carries three messages:
        {type:'ping'}            - is a demo running in this browser?
